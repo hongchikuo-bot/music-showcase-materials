@@ -78,6 +78,15 @@ function handleUpload_(b) {
   var filename = sanitize_(b.filename);
   var mime = String(b.mime || 'application/octet-stream');
   if (!performer || !slot || !b.data) return { ok: false, error: 'missing fields' };
+  var nameZh = String(b.name_zh || '').trim();
+  if (!nameZh) return { ok: false, error: 'missing chinese name' };
+  // 中文姓名一併寫進 meta,避免只存在前端
+  var mp = PropertiesService.getScriptProperties();
+  var mk = 'meta:' + performer;
+  var cur = {};
+  try { cur = JSON.parse(mp.getProperty(mk) || '{}'); } catch (e) { cur = {}; }
+  cur.name_zh = nameZh;
+  mp.setProperty(mk, JSON.stringify(cur));
 
   var isVideo = mime.indexOf('video/') === 0;
   var max = isVideo ? MAX_VIDEO : MAX_IMAGE;

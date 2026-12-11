@@ -143,14 +143,14 @@ const I18N = {
       s2t:'② 上傳照片',s2d:'手機拍的原檔最好,不要截圖或濾鏡',
       s3t:'③ 想說的話',s3d:'一兩句就好,中英各一(不寫也可以)',
       back:'← 回列表',pieces:'演出曲目',uploaded:'已上傳',
-      nameEn:'投影用的英文姓名',nameZh:'中文姓名（選填）',
+      nameEn:'投影用的英文姓名',nameZh:'中文姓名（必填）',
       tagline:'想對觀眾說的話（選填，一兩句就好）',
       taglineZh:'中文',taglineEn:'English',
       taglinePh:'例如：謝謝大家陪我一起長大',taglinePhEn:'e.g. Thank you for growing with me',
       slots:'素材上傳',slotsHint:'點格子選檔案。照片 1 必填,其他自由。',
       consent:'我同意這些照片與文字使用於 Music Showcase 音樂會的投影與社群紀錄（未成年者由家長代為同意）。',
       save:'儲存文字資料',saved:'已儲存',uploading:'上傳中…',done:'完成',
-      needConsent:'請先勾選同意',needPhoto:'請至少上傳「照片 1」',
+      needConsent:'請先勾選同意',needName:'請先填中文姓名（必填）',needPhoto:'請至少上傳「照片 1」',
       tooBigImg:'照片超過 15MB,請先縮小',tooBigVid:'影片超過 25MB,請用 LINE 傳給 Kevin',
       fail:'上傳失敗,請再試一次',offline:'尚未連線後端,請先完成部署設定',
       note:'素材會用在演出當天的投影字卡。照片只會在音樂會與社群內部使用,不會公開在網路上。',
@@ -161,14 +161,14 @@ const I18N = {
       s2t:'② Upload photos',s2d:'Original phone photos, no screenshots or filters',
       s3t:'③ A few words',s3d:'One or two sentences, Chinese + English (optional)',
       back:'← Back',pieces:'Program',uploaded:'uploaded',
-      nameEn:'Name for projection (English)',nameZh:'Chinese name (optional)',
+      nameEn:'Name for projection (English)',nameZh:'Chinese name (required)',
       tagline:'A few words for the audience (optional)',
       taglineZh:'Chinese',taglineEn:'English',
       taglinePh:'例如：謝謝大家陪我一起長大',taglinePhEn:'e.g. Thank you for growing with me',
       slots:'Upload',slotsHint:'Tap a box to choose a file. Photo 1 is required.',
       consent:'I agree to use these photos and text for the Music Showcase projection and community records (guardian consent for minors).',
       save:'Save text',saved:'Saved',uploading:'Uploading…',done:'Done',
-      needConsent:'Please tick the consent box',needPhoto:'Please upload Photo 1 at least',
+      needConsent:'Please tick the consent box',needName:'Please enter your Chinese name',needPhoto:'Please upload Photo 1 at least',
       tooBigImg:'Photo over 15MB — please resize first',tooBigVid:'Video over 25MB — send it via LINE to Kevin',
       fail:'Upload failed, please retry',offline:'Backend not configured yet',
       note:'Materials are used for the on-screen cards during the concert. Photos stay internal.',
@@ -273,8 +273,8 @@ function renderDetail(key){
     <div class="panel">
       <h2>${t('nameEn')}</h2>
       <input type="text" id="fNameEn" value="${esc(meta.name_en || key)}">
-      <label class="f">${t('nameZh')}</label>
-      <input type="text" id="fNameZh" value="${esc(meta.name_zh||'')}" placeholder="例：郭昱彤">
+      <label class="f">${t('nameZh')} <span style="color:var(--danger)">*</span></label>
+      <input type="text" id="fNameZh" value="${esc(meta.name_zh||'')}" placeholder="例：郭昱彤" required>
       <label class="f">${t('tagline')}</label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div>
@@ -324,6 +324,8 @@ function renderDetail(key){
 
 /* ---------- actions ---------- */
 async function saveMeta(key){
+  const zh = document.getElementById('fNameZh').value.trim();
+  if(!zh){ toast(t('needName'), true); document.getElementById('fNameZh').focus(); return; }
   const body = {
     action:'meta', performer:key,
     name_en: document.getElementById('fNameEn').value.trim(),
@@ -359,6 +361,10 @@ async function pick(key, slotId, input){
   const isVideo = slot.type === 'video';
   const limit = isVideo ? 25*1024*1024 : 15*1024*1024;
   if(file.size > limit){ toast(isVideo?t('tooBigVid'):t('tooBigImg'), true); input.value=''; return; }
+  const zhEl = document.getElementById('fNameZh');
+  if(!zhEl || !zhEl.value.trim()){
+    toast(t('needName'), true); if(zhEl) zhEl.focus(); input.value=''; return;
+  }
   if(!document.getElementById('consent').checked){ toast(t('needConsent'), true); input.value=''; return; }
 
   const el = document.getElementById('slot_'+slotId);
@@ -369,6 +375,7 @@ async function pick(key, slotId, input){
   try{
     const b64 = await readAsBase64(file);
     const body = {action:'upload', performer:key, slot:slotId, filename:file.name,
+                  name_zh: zhEl.value.trim(),
                   mime:file.type||'application/octet-stream', data:b64};
     const r = await fetch(API_URL, {method:'POST', body:JSON.stringify(body)});
     const j = await r.json();

@@ -85,6 +85,10 @@ class H(BaseHTTPRequestHandler):
             mime = body.get("mime", "")
             if not perf or not slot or not body.get("data"):
                 return self._json({"ok": False, "error": "missing fields"}, 400)
+            name_zh = (body.get("name_zh") or "").strip()
+            if not name_zh:
+                return self._json({"ok": False, "error": "missing chinese name"}, 400)
+            m0 = load_meta(); m0.setdefault(perf, {})["name_zh"] = name_zh; save_meta(m0)
             try:
                 data = base64.b64decode(body["data"])
             except Exception:
