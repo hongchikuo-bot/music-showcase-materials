@@ -1,5 +1,9 @@
 # Music Showcase 2027 · 演出素材上傳
 
+線上:https://hongchikuo-bot.github.io/music-showcase-materials/
+
+> ⚠️ 後端(`API_URL`)還沒填之前,頁面會顯示「尚未連線後端」,**先不要發給家長**。
+
 表演者自助上傳「投影字卡」所需素材的網站。
 
 ## 檔案
@@ -57,7 +61,11 @@ const API_URL = "__API_URL__";
 | practice1 / practice2 | 排練／生活照 | | 15 MB |
 | video | 演出影片 | | 25 MB(超過請用 LINE 傳) |
 
-文字欄位(存在 Script Properties):`name_en`、`name_zh`、`tagline`、`consent`
+文字欄位(存在 Script Properties):
+- `name_en` 投影用英文名
+- `name_zh` 中文姓名
+- `tagline_zh` / `tagline_en` 想對觀眾說的話(中英各一,選填,一兩句)
+- `consent` 肖像使用同意
 
 ## 本機測試
 
