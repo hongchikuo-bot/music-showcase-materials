@@ -108,7 +108,7 @@
     <div class="steps">
       <div class="step"><b id="s1t">① 找到你的名字</b><span id="s1d">下面每一位表演者一張卡片</span></div>
       <div class="step"><b id="s2t">② 上傳照片</b><span id="s2d">手機拍的原檔最好,不要截圖或濾鏡</span></div>
-      <div class="step"><b id="s3t">③ 填一句話</b><span id="s3d">想對觀眾說的話,20 字以內</span></div>
+      <div class="step"><b id="s3t">③ 想說的話</b><span id="s3d">一兩句就好,中英各一(不寫也可以)</span></div>
     </div>
     <div class="grid" id="grid"></div>
     <div class="note" id="note">
@@ -388,7 +388,7 @@ async function pick(key, slotId, input){
 window.addEventListener('hashchange', route);
 (async function init(){
   await loadStatus();
-  route();
+  setLang('zh');
 })();
 </script>
 </body>
