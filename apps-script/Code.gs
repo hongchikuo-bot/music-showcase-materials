@@ -113,7 +113,7 @@ function handleUpload_(b) {
     if (f.getId() !== file.getId()) f.setTrashed(true);
   }
 
-  sheet_().appendRow([new Date(), performer, slot, file.getName(),
+  sheet_().appendRow([new Date(), performer, nameZh, slot, file.getName(),
                       file.getSize(), file.getUrl(), file.getId()]);
 
   return { ok: true, id: file.getId(), url: file.getUrl(), name: file.getName(),
