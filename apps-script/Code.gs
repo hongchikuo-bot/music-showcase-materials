@@ -9,6 +9,7 @@
  *  4. 複製 /exec 網址,填到 index.html 的 API_URL
  */
 
+var SPREADSHEET_ID = '1n05ULaQTqpmwKQgT42-25-QpskjsxE2RVw9IKKBtrSs';  // Music Showcase 2027 素材紀錄
 var ROOT_FOLDER_NAME = 'Music Showcase 2027 演出素材';
 var SHEET_NAME = '上傳紀錄';
 var MAX_IMAGE = 15 * 1024 * 1024;   // 15 MB
@@ -56,7 +57,7 @@ function perfFolder_(performer) {
 }
 
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
