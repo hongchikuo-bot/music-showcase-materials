@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Showcase 2027 · 演出素材上傳</title>
+<style>
+  :root{
+    --cream:#FBF7F0; --paper:#FFFFFF; --ink:#1E2A32; --muted:#6B7B85;
+    --teal:#0F6E66; --teal-soft:#E3F1EF; --gold:#C4A052; --line:#E6DED2;
+    --danger:#B4483C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"PingFang TC","Hiragino Sans GB","Noto Sans TC",-apple-system,system-ui,sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+  header{background:linear-gradient(160deg,#0F6E66,#123F46);color:#fff;padding:38px 0 30px;margin-bottom:34px}
+  header .wrap{padding-bottom:0}
+  .brand{font-size:13px;letter-spacing:.22em;opacity:.8;margin-bottom:6px}
+  h1{margin:0 0 8px;font-size:28px;font-weight:700;letter-spacing:.02em}
+  .sub{opacity:.82;font-size:15px}
+  .lang{margin-top:16px}
+  .lang button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;
+               padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;margin-right:8px}
+  .lang button.on{background:#fff;color:var(--teal);font-weight:600}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 30px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .step b{display:block;color:var(--teal);margin-bottom:4px}
+  .step span{font-size:14px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;
+        cursor:pointer;transition:.15s;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(30,42,50,.08);border-color:#d7cbb8}
+  .card h3{margin:0 0 4px;font-size:19px;padding-right:86px}
+  .card .pieces{font-size:13px;color:var(--muted);margin-bottom:14px;min-height:20px}
+  .bar{height:6px;background:#EEE7DC;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#3FA394);width:0;transition:.3s}
+  .prog{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+  .badge{position:absolute;top:16px;right:16px;background:var(--teal-soft);color:var(--teal);
+         font-size:11px;padding:3px 9px;border-radius:10px;font-weight:600}
+  .badge.done{background:#DCEFE4;color:#1F7A4D}
+
+  .back{display:inline-block;margin-bottom:18px;font-size:14px;text-decoration:none;color:var(--muted)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+  .panel h2{margin:0 0 4px;font-size:22px}
+  .panel .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .piece{background:var(--teal-soft);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+  .piece b{display:block;font-size:15px;color:#0B4F49}
+
+  label.f{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
+  label.f small{font-weight:400;color:var(--muted)}
+  input[type=text],textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+     font-size:15px;font-family:inherit;background:#FDFCFA}
+  textarea{resize:vertical;min-height:64px}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px}
+  .slot{border:1.5px dashed #D8CDBC;border-radius:12px;padding:14px;text-align:center;cursor:pointer;
+        background:#FDFBF7;transition:.15s;position:relative;overflow:hidden}
+  .slot:hover{border-color:var(--teal);background:#F6FBFA}
+  .slot .ico{font-size:22px;margin-bottom:4px}
+  .slot .nm{font-size:13px;font-weight:600}
+  .slot .st{font-size:11px;color:var(--muted);margin-top:3px;word-break:break-all}
+  .slot.filled{border-style:solid;border-color:#BBDCCF;background:#F2FAF6}
+  .slot.uploading{border-color:var(--gold);background:#FFF9EC}
+  .slot input{display:none}
+  .slot img{width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+  .btn{background:var(--teal);color:#fff;border:0;padding:12px 24px;border-radius:10px;
+       font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:18px}
+  .consent input{margin-top:4px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1E2A32;color:#fff;
+         padding:12px 22px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1}
+  .toast.err{background:var(--danger)}
+  @media (max-width:620px){
+    #detail .panel div[style*="grid-template-columns"]{display:block !important}
+    #detail .panel div[style*="grid-template-columns"] > div{margin-bottom:10px}
+    .slots{grid-template-columns:repeat(2,1fr)}
+  }
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px}
+  .note{font-size:13px;color:var(--muted);background:#FFF9EC;border:1px solid #F0E3C6;
+        border-radius:10px;padding:12px 14px;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">MUSIC SHOWCASE 2027 · THE TENTH</div>
+    <h1 id="t_title">演出素材上傳</h1>
+    <div class="sub" id="t_sub">請找到你的名字,點進去上傳照片與資料</div>
+    <div class="lang">
+      <button id="btnZh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="home">
+    <div class="steps">
+      <div class="step"><b id="s1t">① 找到你的名字</b><span id="s1d">下面每一位表演者一張卡片</span></div>
+      <div class="step"><b id="s2t">② 上傳照片</b><span id="s2d">手機拍的原檔最好,不要截圖或濾鏡</span></div>
+      <div class="step"><b id="s3t">③ 填一句話</b><span id="s3d">想對觀眾說的話,20 字以內</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="note" id="note">
+      素材會用在演出當天的投影字卡。照片只會在音樂會與社群內部使用,不會公開在網路上。
+    </div>
+  </div>
+
+  <div id="detail" style="display:none"></div>
+
+  <footer>Music Showcase · 2027.01.03 (Sun) 13:30 · 南港生技園區 多功能廳 2F</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROGRAM = {"performers":[{"key":"Rosie Kuo","pieces":[{"num":1,"title":"Sk8er boi","composer":"Avril Lavigne","inst":"吉他 ×2 · Bass ×1 · Drum ×1 · keyboard ×1"},{"num":3,"title":"The Bounce","composer":"Zoe Rahman","inst":"鋼琴"},{"num":4,"title":"Last Song","composer":"Alexis Ffrench","inst":"鋼琴"}]},{"key":"Broken Limbs","pieces":[{"num":2,"title":"Freakin' Out & Read My Mind","composer":"Dexter and the Moonrocks & The Killers","inst":"Rock Band"}]},{"key":"Ellison Tsai","pieces":[{"num":5,"title":"Cello Suite No.1 in G Major, BWV 1007: I. Prelude","composer":"J.S. Bach","inst":"大提琴"}]},{"key":"Aaron Hsueh","pieces":[{"num":6,"title":"Nocturne in E♭ major Op. 9 No. 2","composer":"Frederic Chopin","inst":"鋼琴"}]},{"key":"Serena Huang","pieces":[{"num":7,"title":"Somewhere (from West Side Story)","composer":"Leonard Bernstein, Stephen Sondheim","inst":"人聲"},{"num":20,"title":"Someone Like You (from Jekyll and Hyde)","composer":"Frank Wildhorn, Leslie Bricusse","inst":"人聲"}]},{"key":"Andrea Wu","pieces":[{"num":8,"title":"Polish Dance","composer":"Edmund Severn","inst":"小提琴"},{"num":14,"title":"\"Merry-Go-Round of Life\" from Howl's Moving Castle","composer":"Joe Hisaishi","inst":"鋼琴"}]},{"key":"Natalie","pieces":[{"num":9,"title":"Clair De Lune","composer":"Claude Debussy","inst":"鋼琴"}]},{"key":"Eleanor Tsai","pieces":[{"num":10,"title":"Salut D’Amour, Op.12","composer":"Edward Elgar","inst":"大提琴"}]},{"key":"Dax Chen","pieces":[{"num":11,"title":"Clarinet Concerto","composer":"Mozart","inst":"Clarinet"},{"num":19,"title":"The Man I Love","composer":"George Gershwin","inst":"鋼琴"}]},{"key":"Devon","pieces":[{"num":12,"title":"Estrellita","composer":"Manuel María Ponce","inst":"小提琴"}]},{"key":"Trinity Tsai","pieces":[{"num":13,"title":"Images I- Reflets Dans L’eau","composer":"Claude Debussy","inst":"鋼琴"}]},{"key":"Tiger Kuo","pieces":[{"num":15,"title":"Scherzo 2nd Movt from Sonata in A, op69","composer":"Beethoven","inst":"大提琴"}]},{"key":"Audrey Wu","pieces":[{"num":16,"title":"Viola Sonata No. 1 in F minor, Op. 120, I. Allegro Appassionato","composer":"Johannes Brahms","inst":"中提琴"}]},{"key":"Dexter Kuo","pieces":[{"num":17,"title":"Etude in A minor, Op. 25, No. 11 (Winter Wind)","composer":"Frederic Chopin","inst":"鋼琴"}]},{"key":"Dimitri Ho","pieces":[{"num":18,"title":"Histoire Du Tango: II. Café 1930","composer":"Astor Piazolla","inst":"Saxophone"}]},{"key":"Audrey Wu, Andrea Wu","pieces":[{"num":21,"title":"The Legend of Ashitaka (from 'Princess Mononoke')","composer":"Joe Hisaishi","inst":"小提琴 · 中提琴 · 鋼琴"}]},{"key":"Erin Huang","pieces":[{"num":22,"title":"Pezzo Capriccioso, Op.62","composer":"Pyotr Ilyich Tchaikovsky","inst":"大提琴"}]}]};
+const API_URL = "__API_URL__";   // 部署 Apps Script 後填入
+
+const SLOTS = [
+  {id:'photo1',  zh:'照片 1（主要）', en:'Photo 1 (main)',   type:'image', req:true},
+  {id:'photo2',  zh:'照片 2',        en:'Photo 2',           type:'image'},
+  {id:'photo3',  zh:'照片 3',        en:'Photo 3',           type:'image'},
+  {id:'childhood',zh:'小時候照片',   en:'Childhood photo',   type:'image'},
+  {id:'practice1',zh:'排練／生活照', en:'Practice / candid', type:'image'},
+  {id:'practice2',zh:'排練／生活照 2',en:'Practice / candid 2',type:'image'},
+  {id:'video',   zh:'演出影片',      en:'Performance video', type:'video'},
+];
+
+const I18N = {
+  zh:{title:'演出素材上傳',sub:'請找到你的名字,點進去上傳照片與資料',
+      s1t:'① 找到你的名字',s1d:'下面每一位表演者一張卡片',
+      s2t:'② 上傳照片',s2d:'手機拍的原檔最好,不要截圖或濾鏡',
+      s3t:'③ 想說的話',s3d:'一兩句就好,中英各一(不寫也可以)',
+      back:'← 回列表',pieces:'演出曲目',uploaded:'已上傳',
+      nameEn:'投影用的英文姓名',nameZh:'中文姓名（選填）',
+      tagline:'想對觀眾說的話（選填，一兩句就好）',
+      taglineZh:'中文',taglineEn:'English',
+      taglinePh:'例如：謝謝大家陪我一起長大',taglinePhEn:'e.g. Thank you for growing with me',
+      slots:'素材上傳',slotsHint:'點格子選檔案。照片 1 必填,其他自由。',
+      consent:'我同意這些照片與文字使用於 Music Showcase 音樂會的投影與社群紀錄（未成年者由家長代為同意）。',
+      save:'儲存文字資料',saved:'已儲存',uploading:'上傳中…',done:'完成',
+      needConsent:'請先勾選同意',needPhoto:'請至少上傳「照片 1」',
+      tooBigImg:'照片超過 15MB,請先縮小',tooBigVid:'影片超過 25MB,請用 LINE 傳給 Kevin',
+      fail:'上傳失敗,請再試一次',offline:'尚未連線後端,請先完成部署設定',
+      note:'素材會用在演出當天的投影字卡。照片只會在音樂會與社群內部使用,不會公開在網路上。',
+      trio:'三重奏（可與個人照片共用）',files:'個檔案'
+  },
+  en:{title:'Performance Materials',sub:'Find your name and upload your photos',
+      s1t:'① Find your name',s1d:'One card per performer below',
+      s2t:'② Upload photos',s2d:'Original phone photos, no screenshots or filters',
+      s3t:'③ A few words',s3d:'One or two sentences, Chinese + English (optional)',
+      back:'← Back',pieces:'Program',uploaded:'uploaded',
+      nameEn:'Name for projection (English)',nameZh:'Chinese name (optional)',
+      tagline:'A few words for the audience (optional)',
+      taglineZh:'Chinese',taglineEn:'English',
+      taglinePh:'例如：謝謝大家陪我一起長大',taglinePhEn:'e.g. Thank you for growing with me',
+      slots:'Upload',slotsHint:'Tap a box to choose a file. Photo 1 is required.',
+      consent:'I agree to use these photos and text for the Music Showcase projection and community records (guardian consent for minors).',
+      save:'Save text',saved:'Saved',uploading:'Uploading…',done:'Done',
+      needConsent:'Please tick the consent box',needPhoto:'Please upload Photo 1 at least',
+      tooBigImg:'Photo over 15MB — please resize first',tooBigVid:'Video over 25MB — send it via LINE to Kevin',
+      fail:'Upload failed, please retry',offline:'Backend not configured yet',
+      note:'Materials are used for the on-screen cards during the concert. Photos stay internal.',
+      trio:'Trio (may reuse solo photos)',files:'files'
+  }
+};
+let LANG = 'zh';
+let STATUS = {files:{}, metas:{}};
+
+function t(k){ return (I18N[LANG][k] || k); }
+
+function setLang(l){
+  LANG = l;
+  document.getElementById('btnZh').classList.toggle('on', l==='zh');
+  document.getElementById('btnEn').classList.toggle('on', l==='en');
+  document.getElementById('t_title').textContent = t('title');
+  document.getElementById('t_sub').textContent = t('sub');
+  ['s1t','s1d','s2t','s2d','s3t','s3d'].forEach(k=>{
+    const el=document.getElementById(k); if(el) el.textContent = t(k);
+  });
+  document.getElementById('note').textContent = t('note');
+  route();
+}
+
+function toast(msg, err){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.toggle('err', !!err);
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- status ---------- */
+async function loadStatus(){
+  if(!API_URL || API_URL.indexOf('__')===0) return;
+  try{
+    const r = await fetch(API_URL + '?action=status', {cache:'no-store'});
+    const j = await r.json();
+    if(j.ok){ STATUS = j; }
+  }catch(e){ console.warn('status failed', e); }
+}
+
+function filesOf(key){ return (STATUS.files && STATUS.files[key]) || []; }
+function countOf(key){
+  const f = filesOf(key);
+  const slots = new Set(f.map(x=>String(x.name).split('_')[0]));
+  return slots.size;
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h = location.hash.replace('#','');
+  if(!h){ renderHome(); } else { renderDetail(decodeURIComponent(h)); }
+}
+
+function renderHome(){
+  document.getElementById('home').style.display = '';
+  document.getElementById('detail').style.display = 'none';
+  const g = document.getElementById('grid');
+  g.innerHTML = PROGRAM.performers.map(p=>{
+    const total = SLOTS.filter(s=>s.req).length + 3; // 需求感:基本 4 格
+    const done = countOf(p.key);
+    const pct = Math.min(100, Math.round(done/4*100));
+    const isDone = done >= 4;
+    const pieces = p.pieces.map(x=>x.title).join(' · ');
+    return `<div class="card" onclick="location.hash='${encodeURIComponent(p.key)}'">
+      <div class="badge ${isDone?'done':''}">${isDone?'✓':''} ${done} ${t('files')}</div>
+      <h3>${esc(p.key)}</h3>
+      <div class="pieces">${esc(pieces)}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="prog"><span>${t('uploaded')} ${done}</span><span>${p.pieces.length} ${LANG==='zh'?'首':'piece(s)'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderDetail(key){
+  const p = PROGRAM.performers.find(x=>x.key===key);
+  document.getElementById('home').style.display = 'none';
+  const d = document.getElementById('detail');
+  d.style.display = '';
+  if(!p){
+    d.innerHTML = `<a class="back" href="#">${t('back')}</a><div class="panel">Not found</div>`;
+    return;
+  }
+  const meta = (STATUS.metas && STATUS.metas[key]) || {};
+  const files = filesOf(key);
+  const bySlot = {};
+  files.forEach(f=>{ bySlot[String(f.name).split('_')[0]] = f; });
+
+  d.innerHTML = `
+    <a class="back" href="#">${t('back')}</a>
+    <div class="panel">
+      <h2>${esc(key)}</h2>
+      <p class="hint">${t('pieces')}</p>
+      ${p.pieces.map(x=>`<div class="piece"><b>${String(x.num).padStart(2,'0')}｜${esc(x.title)}</b>
+        ${esc(x.composer||'')}${x.inst?' · '+esc(x.inst):''}</div>`).join('')}
+    </div>
+
+    <div class="panel">
+      <h2>${t('nameEn')}</h2>
+      <input type="text" id="fNameEn" value="${esc(meta.name_en || key)}">
+      <label class="f">${t('nameZh')}</label>
+      <input type="text" id="fNameZh" value="${esc(meta.name_zh||'')}" placeholder="例：郭昱彤">
+      <label class="f">${t('tagline')}</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${t('taglineZh')}</div>
+          <textarea id="fTaglineZh" maxlength="60" placeholder="${esc(t('taglinePh'))}">${esc(meta.tagline_zh||'')}</textarea>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${t('taglineEn')}</div>
+          <textarea id="fTaglineEn" maxlength="140" placeholder="${esc(t('taglinePhEn'))}">${esc(meta.tagline_en||'')}</textarea>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:8px">不寫也沒關係，我們會從曲目裡幫你寫一段。</p>
+      <div class="row"><button class="btn ghost" onclick="saveMeta('${esc(key)}')">${t('save')}</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>${t('slots')}</h2>
+      <p class="hint">${t('slotsHint')}</p>
+      <div class="slots">
+        ${SLOTS.map(s=>{
+          const f = bySlot[s.id];
+          const cls = f ? 'filled' : '';
+          return `<label class="slot ${cls}" id="slot_${s.id}">
+            <div class="ico">${s.type==='video'?'🎬':'🖼'}</div>
+            <div class="nm">${s.zh}${s.req?' *':''}</div>
+            <div class="st" id="st_${s.id}">${f? esc(f.name.replace(s.id+'_','')) : (LANG==='zh'?'點我上傳':'Tap to upload')}</div>
+            <input type="file" accept="${s.type==='video'?'video/*':'image/*'}"
+                   onchange="pick('${esc(key)}','${s.id}',this)">
+          </label>`;
+        }).join('')}
+      </div>
+      <div class="note" style="margin-top:14px;line-height:1.75">
+        📷 <b>照片</b>：手機原檔就好，JPG/PNG，長邊 2000px 以上，橫式優先，臉要清楚。<br>
+        🚫 <b>不要</b>：截圖、濾鏡、貼圖、多人合照、證件掃描。<br>
+        🎬 <b>影片</b>：MP4，1080p，60 秒內（超過 25MB 請直接用 LINE 傳給 Kevin）。
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="consent" ${meta.consent?'checked':''}>
+        <span>${t('consent')}</span>
+      </div>
+    </div>`;
+
+  if(!API_URL || API_URL.indexOf('__')===0){
+    d.insertAdjacentHTML('afterbegin', `<div class="note">⚠️ ${t('offline')}</div>`);
+  }
+}
+
+/* ---------- actions ---------- */
+async function saveMeta(key){
+  const body = {
+    action:'meta', performer:key,
+    name_en: document.getElementById('fNameEn').value.trim(),
+    name_zh: document.getElementById('fNameZh').value.trim(),
+    tagline_zh: document.getElementById('fTaglineZh').value.trim(),
+    tagline_en: document.getElementById('fTaglineEn').value.trim(),
+    consent: document.getElementById('consent').checked
+  };
+  try{
+    const r = await fetch(API_URL, {method:'POST', body:JSON.stringify(body)});
+    const j = await r.json();
+    if(j.ok){
+      STATUS.metas = STATUS.metas || {};
+      STATUS.metas[key] = body;
+      toast(t('saved'));
+    } else toast(j.error||t('fail'), true);
+  }catch(e){ toast(t('fail'), true); }
+}
+
+function readAsBase64(file){
+  return new Promise((res, rej)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>{ res(String(fr.result).split(',')[1]); };
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+}
+
+async function pick(key, slotId, input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const slot = SLOTS.find(s=>s.id===slotId);
+  const isVideo = slot.type === 'video';
+  const limit = isVideo ? 25*1024*1024 : 15*1024*1024;
+  if(file.size > limit){ toast(isVideo?t('tooBigVid'):t('tooBigImg'), true); input.value=''; return; }
+  if(!document.getElementById('consent').checked){ toast(t('needConsent'), true); input.value=''; return; }
+
+  const el = document.getElementById('slot_'+slotId);
+  const st = document.getElementById('st_'+slotId);
+  el.classList.add('uploading');
+  st.textContent = t('uploading') + ' ' + Math.round(file.size/1024) + 'KB';
+
+  try{
+    const b64 = await readAsBase64(file);
+    const body = {action:'upload', performer:key, slot:slotId, filename:file.name,
+                  mime:file.type||'application/octet-stream', data:b64};
+    const r = await fetch(API_URL, {method:'POST', body:JSON.stringify(body)});
+    const j = await r.json();
+    if(!j.ok){ throw new Error(j.error||'fail'); }
+    el.classList.remove('uploading'); el.classList.add('filled');
+    st.textContent = j.name ? String(j.name).replace(slotId+'_','') : t('done');
+    toast(t('done'));
+    await loadStatus();
+  }catch(e){
+    el.classList.remove('uploading');
+    st.textContent = t('fail');
+    toast(t('fail'), true);
+    input.value='';
+  }
+}
+
+window.addEventListener('hashchange', route);
+(async function init(){
+  await loadStatus();
+  route();
+})();
+</script>
+</body>
+</html>
