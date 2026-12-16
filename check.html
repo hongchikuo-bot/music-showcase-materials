@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Showcase 2027 · 節目流程確認表</title>
+<style>
+  :root{
+    --cream:#FBF7F0; --paper:#FFFFFF; --ink:#1E2A32; --muted:#6B7B85;
+    --teal:#0F6E66; --teal-soft:#E3F1EF; --gold:#C4A052; --line:#E6DED2;
+    --danger:#B4483C; --green:#1F7A4D; --green-soft:#DCEFE4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"PingFang TC","Hiragino Sans GB","Noto Sans TC",-apple-system,system-ui,sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+  header{background:linear-gradient(160deg,#0F6E66,#123F46);color:#fff;padding:34px 0 28px}
+  .brand{font-size:12px;letter-spacing:.22em;opacity:.8;margin-bottom:6px}
+  h1{margin:0 0 8px;font-size:25px;font-weight:700}
+  .sub{opacity:.85;font-size:14px}
+
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:22px 0}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{margin:6px 0;font-size:14px;color:var(--muted)}
+  .panel ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+  .panel li{margin:4px 0}
+  .panel li b{color:var(--ink)}
+
+  .progress{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .bar{flex:1;height:8px;background:#EEE7DC;border-radius:5px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#3FA394);transition:.3s}
+  .pcount{font-size:13px;color:var(--muted);white-space:nowrap}
+
+  .half{margin:30px 0 12px;font-size:15px;font-weight:700;color:#0B4F49;
+        border-left:4px solid var(--gold);padding-left:10px}
+
+  .row{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+       padding:16px 18px;margin-bottom:12px;transition:.15s}
+  .row.done{border-color:#9ED0B0;background:#F4FBF6}
+  .top{display:flex;gap:12px;align-items:flex-start}
+  .num{font-size:13px;font-weight:700;color:#B9A98E;min-width:26px;padding-top:3px}
+  .ttl{font-size:17px;font-weight:700;line-height:1.35}
+  .comp{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .meta{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+  .meta dt{color:var(--muted);white-space:nowrap}
+  .meta dd{margin:0}
+  .need{margin-top:8px;font-size:13.5px}
+  .need .lbl{color:var(--muted);margin-right:4px}
+  .chip{display:inline-block;background:var(--teal-soft);color:#0B4F49;border-radius:8px;
+        padding:2px 9px;margin:2px 4px 2px 0;font-size:12.5px}
+  .chip.warn{background:#FBF0DC;color:#8A6A22}
+
+  .chk{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;
+       border:1px solid var(--line);border-radius:11px;cursor:pointer;user-select:none;
+       font-size:15px;font-weight:600;background:#FDFCFA}
+  .chk input{width:22px;height:22px;accent-color:var(--teal);margin:0}
+  .row.done .chk{background:var(--green-soft);border-color:#9ED0B0;color:var(--green)}
+  .saved{font-size:12px;color:var(--green);margin-top:6px;min-height:16px}
+
+  details{margin-top:10px}
+  summary{cursor:pointer;font-size:13px;color:var(--muted);outline:none}
+  textarea{width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);
+           border-radius:10px;font-size:14px;font-family:inherit;min-height:64px;resize:vertical}
+  .btn{margin-top:8px;background:var(--teal);color:#fff;border:0;border-radius:9px;
+       padding:9px 16px;font-size:14px;cursor:pointer}
+  .btn:disabled{opacity:.5}
+  footer{margin-top:34px;font-size:12.5px;color:var(--muted);text-align:center}
+  @media(max-width:560px){
+    h1{font-size:21px}
+    .meta{grid-template-columns:1fr;gap:2px}
+    .meta dt{margin-top:6px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">MUSIC SHOWCASE 2027</div>
+    <h1>節目流程確認表</h1>
+    <div class="sub">請確認你的名字、曲目、伴奏老師與設備需求</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="panel">
+    <h2>怎麼確認?</h2>
+    <p>曲目順序已依主辦最新版本排定。下面的資料,是你們之前在填寫網站上填的內容。</p>
+    <ol>
+      <li>往下找到你的名字</li>
+      <li>看一遍:<b>名字、樂器、曲目、伴奏老師、需要的設備</b></li>
+      <li>都正確 → 按 <b>「完全正確」</b></li>
+      <li>有任何不對 → 展開「需要更正」寫下來,送出</li>
+    </ol>
+    <div class="progress">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="pcount" id="pcount">已確認 0 / 21</div>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    確認後如果又有變動,隨時回來再改一次就好。<br>
+    有問題請在群組問,或直接 LINE Kevin。
+  </footer>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbywTBxnv1sbW7yJEN8ZBmq6tGc8XJGycvZVtqAZM8FomhvWXRffMRNqK_ocuGjskcFE/exec";
+const ROWS = [{"key": "U1", "half": "上半場", "seq": 1, "sec": "開場 · 樂團", "performer": "Rosie Kuo（主唱）", "inst": "樂團", "piece": "Sk8er boi", "composer": "Avril Lavigne", "mins": 3, "acc": "", "mic": "主唱 ×1、樂器收音", "pchair": "", "chair": "", "stand": "", "special": "樂團全套（鼓/吉他×2/Bass/keyboard）", "note": "樂團由 Broken Limbs 擔任"}, {"key": "U2", "half": "上半場", "seq": 2, "sec": "開場 · 樂團", "performer": "Broken Limbs", "inst": "樂團", "piece": "Freakin' Out & Read My Mind", "composer": "Dexter and the Moonrocks / The Killers", "mins": 7, "acc": "", "mic": "主唱 ×1、樂器收音", "pchair": "", "chair": "", "stand": "", "special": "同上", "note": "Amber Chen 主唱 · Adrian Wu 吉他 · Dexter Kuo 吉他 · Mark Lim 鼓 · Aaron Hsueh Bass"}, {"key": "U3", "half": "上半場", "seq": 3, "sec": "回到琴鍵", "performer": "Rosie Kuo", "inst": "鋼琴", "piece": "The Bounce / Last Song", "composer": "Zoe Rahman / Alexis Ffrench", "mins": 3, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "兩首連續演奏"}, {"key": "U4", "half": "上半場", "seq": 4, "sec": "弦樂與琴", "performer": "Ellison Tsai", "inst": "大提琴", "piece": "Cello Suite No.1 in G Major, BWV 1007: I. Prelude", "composer": "J.S. Bach", "mins": 2, "acc": "", "mic": "", "pchair": "", "chair": "表演椅", "stand": "", "special": "止滑帶", "note": "無伴奏"}, {"key": "U5", "half": "上半場", "seq": 5, "sec": "弦樂與琴", "performer": "Aaron Hsueh", "inst": "鋼琴", "piece": "Nocturne in E-flat major, Op.9 No.2", "composer": "Chopin", "mins": 4, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "U6", "half": "上半場", "seq": 6, "sec": "歌聲", "performer": "Serena Huang", "inst": "人聲", "piece": "Somewhere (from West Side Story)", "composer": "Bernstein / Sondheim", "mins": 2, "acc": "陳老師（鋼琴）", "mic": "Mic ×1", "pchair": "", "chair": "", "stand": "譜架", "special": "", "note": ""}, {"key": "U7", "half": "上半場", "seq": 7, "sec": "小提琴", "performer": "Andrea Wu", "inst": "小提琴", "piece": "Polish Dance", "composer": "Edmund Severn", "mins": 6, "acc": "歐逸芹老師（鋼琴）", "mic": "", "pchair": "", "chair": "", "stand": "", "special": "", "note": ""}, {"key": "U8", "half": "上半場", "seq": 8, "sec": "鋼琴 · 大提琴", "performer": "Natalie Hsueh", "inst": "鋼琴", "piece": "Clair de Lune", "composer": "Debussy", "mins": 5, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "U9", "half": "上半場", "seq": 9, "sec": "鋼琴 · 大提琴", "performer": "Eleanor Tsai", "inst": "大提琴", "piece": "Salut d'Amour, Op.12", "composer": "Elgar", "mins": 2, "acc": "Trinity Tsai（鋼琴）", "mic": "", "pchair": "", "chair": "表演椅", "stand": "", "special": "止滑帶", "note": ""}, {"key": "U10", "half": "上半場", "seq": 10, "sec": "管樂 · 收束", "performer": "Dax Chen", "inst": "單簧管", "piece": "Clarinet Concerto", "composer": "Mozart", "mins": 4, "acc": "智嘉老師（鋼琴）", "mic": "樂器 Mic ×1", "pchair": "", "chair": "", "stand": "譜架", "special": "", "note": ""}, {"key": "U11", "half": "上半場", "seq": 11, "sec": "管樂 · 收束", "performer": "Devon", "inst": "小提琴", "piece": "Estrellita", "composer": "Manuel María Ponce", "mins": 4, "acc": "鄭老師（鋼琴）", "mic": "", "pchair": "", "chair": "", "stand": "", "special": "", "note": ""}, {"key": "L1", "half": "下半場", "seq": 1, "sec": "開場 · 印象", "performer": "Trinity Tsai", "inst": "鋼琴", "piece": "Images I — Reflets dans l'eau", "composer": "Debussy", "mins": 5, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "L2", "half": "下半場", "seq": 2, "sec": "旋律", "performer": "Andrea Wu", "inst": "鋼琴", "piece": "Merry-Go-Round of Life (Howl's Moving Castle)", "composer": "Joe Hisaishi", "mins": 3, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "L3", "half": "下半場", "seq": 3, "sec": "大提琴 · 中提琴", "performer": "Tiger Kuo", "inst": "大提琴", "piece": "Scherzo, 2nd movt from Sonata in A, Op.69", "composer": "Beethoven", "mins": 5, "acc": "Lily（鋼琴）", "mic": "", "pchair": "", "chair": "表演椅", "stand": "", "special": "止滑帶", "note": ""}, {"key": "L4", "half": "下半場", "seq": 4, "sec": "大提琴 · 中提琴", "performer": "Audrey Wu", "inst": "中提琴", "piece": "Viola Sonata No.1 in F minor, Op.120, I. Allegro Appassionato", "composer": "Brahms", "mins": 7, "acc": "歐逸芹老師（鋼琴）", "mic": "", "pchair": "", "chair": "", "stand": "", "special": "", "note": ""}, {"key": "L5", "half": "下半場", "seq": 5, "sec": "炫技", "performer": "Dexter Kuo", "inst": "鋼琴", "piece": "Etude in A minor, Op.25 No.11 (Winter Wind)", "composer": "Chopin", "mins": 4, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "L6", "half": "下半場", "seq": 6, "sec": "探戈 · 爵士", "performer": "Dimitri Ho", "inst": "次中音薩克斯風", "piece": "Histoire du Tango: II. Café 1930", "composer": "Piazzolla", "mins": 6, "acc": "李貞怡（鋼琴）", "mic": "樂器 Mic ×1", "pchair": "", "chair": "", "stand": "譜架", "special": "", "note": ""}, {"key": "L7", "half": "下半場", "seq": 7, "sec": "探戈 · 爵士", "performer": "Dax Chen", "inst": "鋼琴", "piece": "The Man I Love", "composer": "Gershwin", "mins": 3, "acc": "", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "", "special": "", "note": "無伴奏"}, {"key": "L8", "half": "下半場", "seq": 8, "sec": "歌聲 · 三重奏", "performer": "Serena Huang", "inst": "人聲", "piece": "Someone Like You (from Jekyll & Hyde)", "composer": "Frank Wildhorn / Leslie Bricusse", "mins": 4, "acc": "陳老師（鋼琴）", "mic": "Mic ×1", "pchair": "", "chair": "", "stand": "譜架", "special": "", "note": ""}, {"key": "L9", "half": "下半場", "seq": 9, "sec": "歌聲 · 三重奏", "performer": "Audrey Wu · Andrea Wu", "inst": "小提琴 · 中提琴 · 鋼琴", "piece": "The Legend of Ashitaka (from Princess Mononoke)", "composer": "Joe Hisaishi", "mins": 5, "acc": "歐逸芹老師（鋼琴）", "mic": "", "pchair": "鋼琴椅", "chair": "", "stand": "譜架 ×2", "special": "三人同台", "note": ""}, {"key": "L10", "half": "下半場", "seq": 10, "sec": "壓軸", "performer": "Erin Huang", "inst": "大提琴", "piece": "Pezzo Capriccioso, Op.62", "composer": "Tchaikovsky", "mins": 7, "acc": "陳老師（鋼琴）", "mic": "", "pchair": "", "chair": "表演椅", "stand": "", "special": "止滑帶", "note": ""}];
+
+const $ = s => document.querySelector(s);
+let state = {};   // key -> {ok, note, at}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function chips(r){
+  const out = [];
+  if (r.mic)     out.push(['Mic', r.mic]);
+  if (r.pchair)  out.push(['鋼琴椅', r.pchair]);
+  if (r.chair)   out.push(['表演椅', r.chair]);
+  if (r.stand)   out.push(['譜架', r.stand]);
+  if (r.special) out.push(['特殊', r.special]);
+  if (!out.length) return '<span class="chip warn">尚無設備需求</span>';
+  return out.map(([k,v])=>`<span class="chip">${esc(k)}：${esc(v)}</span>`).join('');
+}
+
+function render(){
+  let html = '', half = '';
+  ROWS.forEach(r => {
+    if (r.half !== half){
+      half = r.half;
+      html += `<div class="half">${esc(half)}</div>`;
+    }
+    const acc = r.acc || '無伴奏';
+    html += `
+    <div class="row" id="row-${r.key}">
+      <div class="top">
+        <div class="num">${String(r.seq).padStart(2,'0')}</div>
+        <div>
+          <div class="ttl">${esc(r.piece)}</div>
+          <div class="comp">${esc(r.composer || '')}${r.composer?' · ':''}${r.mins}′</div>
+        </div>
+      </div>
+      <dl class="meta">
+        <dt>表演者</dt><dd>${esc(r.performer)}</dd>
+        <dt>樂器</dt><dd>${esc(r.inst)}</dd>
+        <dt>伴奏</dt><dd>${esc(acc)}</dd>
+      </dl>
+      <div class="need"><span class="lbl">設備需求</span>${chips(r)}</div>
+      <label class="chk"><input type="checkbox" data-key="${r.key}"> <span>完全正確</span></label>
+      <div class="saved" id="saved-${r.key}"></div>
+      <details><summary>需要更正?</summary>
+        <textarea id="note-${r.key}" placeholder="請寫下哪裡不對(名字、樂器、伴奏、設備…)">${''}</textarea>
+        <button class="btn" data-save="${r.key}">送出更正</button>
+      </details>
+    </div>`;
+  });
+  document.getElementById('list').innerHTML = html;
+}
+
+function refresh(){
+  let n = 0;
+  ROWS.forEach(r => {
+    const s = state[r.key];
+    const row = document.getElementById('row-'+r.key);
+    const cb = row.querySelector('input[type=checkbox]');
+    if (s && s.ok){ n++; row.classList.add('done'); cb.checked = true; }
+    else { row.classList.remove('done'); cb.checked = false; }
+    const sv = document.getElementById('saved-'+r.key);
+    if (s && s.at){
+      sv.textContent = (s.ok ? '✓ 已確認 ' : '已收到更正 ') + new Date(s.at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    } else sv.textContent = '';
+    const ta = document.getElementById('note-'+r.key);
+    if (s && s.note) ta.value = s.note;
+  });
+  document.getElementById('pcount').textContent = `已確認 ${n} / ${ROWS.length}`;
+  document.getElementById('bar').style.width = (n / ROWS.length * 100) + '%';
+}
+
+async function post(key, ok, note){
+  const r = ROWS.find(x => x.key === key);
+  const body = {action:'confirm', key, ok:!!ok, note:note||'',
+                seq:r.seq, performer:r.performer, piece:r.piece};
+  try{
+    const res = await fetch(API_URL, {method:'POST', body:JSON.stringify(body)});
+    const j = await res.json();
+    if (j.ok) return true;
+    alert('儲存失敗:' + (j.error||'未知'));
+    return false;
+  }catch(e){
+    alert('連線失敗,請稍後再試');
+    return false;
+  }
+}
+
+document.addEventListener('change', async e => {
+  const cb = e.target.closest('input[type=checkbox][data-key]');
+  if (!cb) return;
+  const key = cb.dataset.key;
+  const ok = cb.checked;
+  const ta = document.getElementById('note-'+key);
+  const note = ok ? '' : (ta ? ta.value.trim() : '');
+  if (!ok && !note){
+    cb.checked = true;
+    if (ta) ta.focus();
+    const d = document.getElementById('row-'+key).querySelector('details');
+    if (d) d.open = true;
+    alert('請在下面的「需要更正」寫一下哪裡不對,再送出。');
+    return;
+  }
+  const prev = state[key] || {};
+  state[key] = {...prev, ok, note};
+  refresh();
+  const saved = await post(key, ok, note);
+  if (!saved) state[key] = prev;
+  refresh();
+});
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-save]');
+  if (!b) return;
+  const key = b.dataset.save;
+  const note = document.getElementById('note-'+key).value.trim();
+  if (!note){ alert('請先寫下需要更正的地方'); return; }
+  b.disabled = true;
+  state[key] = {ok:false, note};
+  const saved = await post(key, false, note);
+  b.disabled = false;
+  if (saved){ state[key].at = new Date().toISOString(); refresh(); }
+});
+
+async function load(){
+  try{
+    const res = await fetch(API_URL + '?action=status');
+    const j = await res.json();
+    if (j.confirms) state = j.confirms;
+  }catch(e){}
+  refresh();
+}
+
+render();
+load();
+</script>
+</body>
+</html>

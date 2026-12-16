@@ -31,9 +31,10 @@ function doPost(e) {
   }
   var action = body.action;
 
-  if (action === 'upload') return json_(handleUpload_(body));
-  if (action === 'meta')   return json_(handleMeta_(body));
-  if (action === 'delete') return json_(handleDelete_(body));
+  if (action === 'upload')  return json_(handleUpload_(body));
+  if (action === 'meta')    return json_(handleMeta_(body));
+  if (action === 'delete')  return json_(handleDelete_(body));
+  if (action === 'confirm') return json_(handleConfirm_(body));
   return json_({ ok: false, error: 'unknown action' });
 }
 
@@ -61,7 +62,7 @@ function sheet_() {
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['時間', '表演者', '欄位', '檔名', '大小', '連結', 'ID']);
+    sh.appendRow(['時間', '表演者', '中文姓名', '欄位', '檔名', '大小', '連結', 'ID']);
     sh.setFrozenRows(1);
   }
   return sh;
@@ -137,6 +138,52 @@ function handleMeta_(b) {
   return { ok: true };
 }
 
+/* ---------------- 節目流程確認 ---------------- */
+
+function confirmSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sh = ss.getSheetByName('曲目確認');
+  if (!sh) {
+    sh = ss.insertSheet('曲目確認');
+    sh.appendRow(['時間', 'Key', '曲序', '表演者', '曲目', '確認', '需要更正']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function handleConfirm_(b) {
+  var key = String(b.key || '').trim();
+  if (!key) return { ok: false, error: 'missing key' };
+  var rec = {
+    key: key,
+    seq: String(b.seq || ''),
+    performer: String(b.performer || ''),
+    piece: String(b.piece || ''),
+    ok: !!b.ok,
+    note: String(b.note || ''),
+    at: new Date().toISOString()
+  };
+  PropertiesService.getScriptProperties()
+    .setProperty('confirm:' + key, JSON.stringify(rec));
+
+  var sh = confirmSheet_();
+  var last = sh.getLastRow();
+  var found = 0;
+  if (last > 1) {
+    var keys = sh.getRange(2, 2, last - 1, 1).getValues();
+    for (var i = 0; i < keys.length; i++) {
+      if (String(keys[i][0]) === key) { found = i + 2; break; }
+    }
+  }
+  var row = [new Date(), key, rec.seq, rec.performer, rec.piece, rec.ok ? '✓' : '需更正', rec.note];
+  if (found) {
+    sh.getRange(found, 1, 1, row.length).setValues([row]);
+  } else {
+    sh.appendRow(row);
+  }
+  return { ok: true, at: rec.at };
+}
+
 /* ---------------- delete ---------------- */
 
 function handleDelete_(b) {
@@ -166,10 +213,14 @@ function statusAll_() {
   }
   var props = PropertiesService.getScriptProperties().getProperties();
   var metas = {};
+  var confirms = {};
   for (var k in props) {
     if (k.indexOf('meta:') === 0) {
       try { metas[k.slice(5)] = JSON.parse(props[k]); } catch (e) {}
     }
+    if (k.indexOf('confirm:') === 0) {
+      try { confirms[k.slice(8)] = JSON.parse(props[k]); } catch (e) {}
+    }
   }
-  return { ok: true, files: out, metas: metas };
+  return { ok: true, files: out, metas: metas, confirms: confirms };
 }
