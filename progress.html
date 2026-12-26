@@ -60,6 +60,7 @@
   <div class="stats">
     <div class="stat"><div class="k">素材上傳(表演者)</div><div class="v" id="s1">–</div><div class="bar"><i id="b1"></i></div></div>
     <div class="stat"><div class="k">節目流程確認(首)</div><div class="v" id="s2">–</div><div class="bar"><i id="b2"></i></div></div>
+    <div class="stat"><div class="k">Demo 已確認(首)</div><div class="v" id="s4">–</div><div class="bar"><i id="b4"></i></div></div>
     <div class="stat"><div class="k">影片完成(首)</div><div class="v" id="s3">–</div><div class="bar"><i id="b3"></i></div></div>
   </div>
 
@@ -69,7 +70,7 @@
     <thead><tr>
       <th class="c">曲序</th><th>表演者</th><th>曲目</th>
       <th class="c">照片</th><th class="c">中文名</th><th class="c">一句話</th>
-      <th class="c">確認</th><th class="c">影片</th>
+      <th class="c">確認</th><th class="c">Demo</th><th class="c">影片</th>
     </tr></thead>
     <tbody id="tb"></tbody>
   </table>
@@ -114,15 +115,20 @@ function render(){
   document.getElementById('s2').innerHTML = confOk+' <small>/ '+ROWS.length+'</small>';
   bar('b2', confOk, ROWS.length);
 
-  // 影片
-  const vidDone = ROWS.filter(r => VID[r.key] && VID[r.key].state==='done').length;
+  // Demo 確認
+  const demoOk = ROWS.filter(r => (VID[r.key]||{}).demo==='ok').length;
+  document.getElementById('s4').innerHTML = demoOk+' <small>/ '+ROWS.length+'</small>';
+  bar('b4', demoOk, ROWS.length);
+
+  // 影片完成
+  const vidDone = ROWS.filter(r => (VID[r.key]||{}).final==='done').length;
   document.getElementById('s3').innerHTML = vidDone+' <small>/ '+ROWS.length+'</small>';
   bar('b3', vidDone, ROWS.length);
 
   const tb = document.getElementById('tb');
   let html='', half='';
   ROWS.forEach(r => {
-    if (r.half !== half){ half=r.half; html += `<tr class="half"><td colspan="8">${half}</td></tr>`; }
+    if (r.half !== half){ half=r.half; html += `<tr class="half"><td colspan="9">${half}</td></tr>`; }
     const uk = UPKEY[r.key]||r.performer;
     const nf = (files[uk]||[]).length;
     const m = metas[uk]||{};
@@ -132,8 +138,11 @@ function render(){
     const v = VID[r.key];
 
     const cCell = c ? (c.ok ? '<span class="ok">✓</span>' : '<span class="warn">▲</span>') : '<span class="no">–</span>';
+    const dCell = (v && v.demo==='ok') ? '<span class="ok">✓</span>'
+                : (v && v.demo==='sent') ? '<span class="warn">▲</span>' : '<span class="no">–</span>';
     let vCell = '<span class="no">–</span>';
-    if (v) vCell = v.state==='done' ? '<span class="tag done">完成</span>' : '<span class="tag wip">進行中</span>';
+    if (v && v.final==='done') vCell = '<span class="tag done">完成</span>';
+    else if (v && v.final==='wip') vCell = '<span class="tag wip">製作中</span>';
 
     html += `<tr>
       <td class="c num">${String(r.seq).padStart(2,'0')}</td>
@@ -143,6 +152,7 @@ function render(){
       <td class="c">${hasName? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
       <td class="c">${hasLine? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
       <td class="c">${cCell}</td>
+      <td class="c">${dCell}</td>
       <td class="c">${vCell}</td>
     </tr>`;
   });

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-26",
-  "note": "狀態:wip=製作中 / done=完成;key 對應 check_data.json 的 U1..U11 / L1..L10",
+  "note": "demo: ''=未送 sent=已送待確認 ok=已確認 ; final: ''=未開始 wip=製作中 done=完成",
   "videos": {
-    "L6": { "state": "wip", "note": "v1 完成,改版成 v3 大字分頁版" }
+    "L6": { "demo": "sent", "final": "", "note": "20 秒 demo 已做,等何語昊確認" }
   }
 }
