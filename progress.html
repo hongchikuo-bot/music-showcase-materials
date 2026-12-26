@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Showcase 2027 · 進度看板</title>
+<style>
+  :root{
+    --cream:#FBF7F0; --paper:#FFFFFF; --ink:#1E2A32; --muted:#6B7B85;
+    --teal:#0F6E66; --teal-soft:#E3F1EF; --gold:#C4A052; --line:#E6DED2;
+    --green:#1F7A4D; --green-soft:#DCEFE4; --amber:#8A6A22; --amber-soft:#FBF0DC; --danger:#B4483C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"PingFang TC","Hiragino Sans GB","Noto Sans TC",-apple-system,system-ui,sans-serif;
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 18px 70px}
+  header{background:linear-gradient(160deg,#0F6E66,#123F46);color:#fff;padding:30px 0 24px}
+  .brand{font-size:12px;letter-spacing:.22em;opacity:.8}
+  h1{margin:4px 0 2px;font-size:24px}
+  .sub{opacity:.85;font-size:13.5px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .k{font-size:12.5px;color:var(--muted)}
+  .stat .v{font-size:30px;font-weight:700;letter-spacing:.01em}
+  .stat .v small{font-size:14px;font-weight:400;color:var(--muted)}
+  .stat .bar{height:6px;background:#EEE7DC;border-radius:4px;overflow:hidden;margin-top:8px}
+  .stat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#3FA394);width:0}
+
+  table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);
+        border-radius:12px;overflow:hidden;font-size:13.5px}
+  th{background:#3B2F2A;color:#fff;font-weight:600;text-align:left;padding:9px 10px;font-size:12.5px;white-space:nowrap}
+  td{padding:8px 10px;border-top:1px solid #F0EAE0;vertical-align:top}
+  tr:hover td{background:#FCFAF6}
+  .num{color:#B9A98E;font-weight:700;width:34px}
+  .piece{font-size:12.5px;color:var(--muted)}
+  .half td{background:#F4EFE7;font-weight:700;color:#5A4A3A;font-size:13px}
+  .c{text-align:center;white-space:nowrap}
+  .ok{color:var(--green);font-weight:700}
+  .warn{color:var(--amber);font-weight:700}
+  .no{color:#C4BCB0}
+  .files{font-size:12.5px}
+  .tag{display:inline-block;border-radius:7px;padding:1px 7px;font-size:11.5px;white-space:nowrap}
+  .tag.wip{background:var(--amber-soft);color:var(--amber)}
+  .tag.done{background:var(--green-soft);color:var(--green)}
+  .legend{font-size:12.5px;color:var(--muted);margin:12px 0}
+  footer{margin-top:26px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:760px){ table{font-size:12px} th,td{padding:6px 6px} }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">MUSIC SHOWCASE 2027 · THE TENTH</div>
+  <h1>進度看板</h1>
+  <div class="sub" id="sub">素材上傳 ▸ 資料確認 ▸ 影片製作</div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="k">素材上傳(表演者)</div><div class="v" id="s1">–</div><div class="bar"><i id="b1"></i></div></div>
+    <div class="stat"><div class="k">節目流程確認(首)</div><div class="v" id="s2">–</div><div class="bar"><i id="b2"></i></div></div>
+    <div class="stat"><div class="k">影片完成(首)</div><div class="v" id="s3">–</div><div class="bar"><i id="b3"></i></div></div>
+  </div>
+
+  <div class="legend">✓ 完成 · ▲ 進行中/需更正 · – 未開始 · 更新:<span id="upd">—</span></div>
+
+  <table id="tbl">
+    <thead><tr>
+      <th class="c">曲序</th><th>表演者</th><th>曲目</th>
+      <th class="c">照片</th><th class="c">中文名</th><th class="c">一句話</th>
+      <th class="c">確認</th><th class="c">影片</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <footer>資料來源:素材上傳站(status API)＋ 流程確認 API ＋ 影片狀態檔。這個頁面只是看板,不用登入。</footer>
+</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbywTBxnv1sbW7yJEN8ZBmq6tGc8XJGycvZVtqAZM8FomhvWXRffMRNqK_ocuGjskcFE/exec";
+// 曲序 → 上傳站表演者 key
+const UPKEY = {
+  U1:"Rosie Kuo", U2:"Broken Limbs", U3:"Rosie Kuo", U4:"Ellison Tsai", U5:"Aaron Hsueh",
+  U6:"Serena Huang", U7:"Andrea Wu", U8:"Natalie", U9:"Eleanor Tsai", U10:"Dax Chen", U11:"Devon",
+  L1:"Trinity Tsai", L2:"Andrea Wu", L3:"Tiger Kuo", L4:"Audrey Wu", L5:"Dexter Kuo",
+  L6:"Dimitri Ho", L7:"Dax Chen", L8:"Serena Huang", L9:"Audrey Wu, Andrea Wu", L10:"Erin Huang"
+};
+const UPALL = ["Rosie Kuo","Broken Limbs","Ellison Tsai","Aaron Hsueh","Serena Huang","Andrea Wu","Natalie",
+               "Eleanor Tsai","Dax Chen","Devon","Trinity Tsai","Tiger Kuo","Audrey Wu","Dexter Kuo",
+               "Dimitri Ho","Audrey Wu, Andrea Wu","Erin Huang"];
+let ROWS=[], ST={}, VID={};
+
+function pct(n,d){ return d? Math.round(n/d*100):0 }
+function bar(id,n,d){ document.getElementById(id).style.width = pct(n,d)+'%' }
+
+async function init(){
+  try { ROWS = await (await fetch('check_data.json')).json(); } catch(e){ ROWS=[]; }
+  try { VID = (await (await fetch('video_status.json')).json()).videos || {}; } catch(e){ VID={}; }
+  try { ST = await (await fetch(API+'?action=status')).json(); } catch(e){ ST={files:{},metas:{},confirms:{}}; }
+  render();
+}
+
+function render(){
+  const files = ST.files||{}, metas = ST.metas||{}, conf = ST.confirms||{};
+
+  // 素材上傳(表演者)
+  const upDone = UPALL.filter(k => (files[k]||[]).length>0).length;
+  document.getElementById('s1').innerHTML = upDone+' <small>/ '+UPALL.length+'</small>';
+  bar('b1', upDone, UPALL.length);
+
+  // 流程確認
+  const confOk = ROWS.filter(r => conf[r.key] && conf[r.key].ok).length;
+  document.getElementById('s2').innerHTML = confOk+' <small>/ '+ROWS.length+'</small>';
+  bar('b2', confOk, ROWS.length);
+
+  // 影片
+  const vidDone = ROWS.filter(r => VID[r.key] && VID[r.key].state==='done').length;
+  document.getElementById('s3').innerHTML = vidDone+' <small>/ '+ROWS.length+'</small>';
+  bar('b3', vidDone, ROWS.length);
+
+  const tb = document.getElementById('tb');
+  let html='', half='';
+  ROWS.forEach(r => {
+    if (r.half !== half){ half=r.half; html += `<tr class="half"><td colspan="8">${half}</td></tr>`; }
+    const uk = UPKEY[r.key]||r.performer;
+    const nf = (files[uk]||[]).length;
+    const m = metas[uk]||{};
+    const hasName = !!(m.name_zh||'').trim();
+    const hasLine = !!((m.tagline_zh||'').trim() || (m.tagline_en||'').trim());
+    const c = conf[r.key];
+    const v = VID[r.key];
+
+    const cCell = c ? (c.ok ? '<span class="ok">✓</span>' : '<span class="warn">▲</span>') : '<span class="no">–</span>';
+    let vCell = '<span class="no">–</span>';
+    if (v) vCell = v.state==='done' ? '<span class="tag done">完成</span>' : '<span class="tag wip">進行中</span>';
+
+    html += `<tr>
+      <td class="c num">${String(r.seq).padStart(2,'0')}</td>
+      <td>${esc(r.performer)}<div class="piece">${esc(r.inst||'')}</div></td>
+      <td>${esc(r.piece)}<div class="piece">${esc(r.composer||'')}</div></td>
+      <td class="c files">${nf? nf : '<span class="no">0</span>'}</td>
+      <td class="c">${hasName? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
+      <td class="c">${hasLine? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
+      <td class="c">${cCell}</td>
+      <td class="c">${vCell}</td>
+    </tr>`;
+  });
+  tb.innerHTML = html;
+  document.getElementById('upd').textContent = new Date().toLocaleString('zh-TW',{hour12:false});
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+init();
+</script>
+</body>
+</html>
