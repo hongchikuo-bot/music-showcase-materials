@@ -301,8 +301,11 @@ function renderDetail(key){
         ${SLOTS.map(s=>{
           const f = bySlot[s.id];
           const cls = f ? 'filled' : '';
+          const thumb = (f && s.type!=='video')
+            ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400" alt="" loading="lazy">` : '';
           return `<label class="slot ${cls}" id="slot_${s.id}">
-            <div class="ico">${s.type==='video'?'🎬':'🖼'}</div>
+            ${thumb}
+            <div class="ico"${thumb?' style="display:none"':''}>${s.type==='video'?'🎬':'🖼'}</div>
             <div class="nm">${s.zh}${s.req?' *':''}</div>
             <div class="st" id="st_${s.id}">${f? esc(f.name.replace(s.id+'_','')) : (LANG==='zh'?'點我上傳':'Tap to upload')}</div>
             <input type="file" accept="${s.type==='video'?'video/*':'image/*'}"
@@ -385,6 +388,16 @@ async function pick(key, slotId, input){
     const j = await r.json();
     if(!j.ok){ throw new Error(j.error||'fail'); }
     el.classList.remove('uploading'); el.classList.add('filled');
+    if(!isVideo && j.id){
+      let im = el.querySelector('img');
+      if(!im){
+        im = document.createElement('img');
+        im.loading = 'lazy';
+        el.insertBefore(im, el.firstChild);
+        const ic = el.querySelector('.ico'); if(ic) ic.style.display = 'none';
+      }
+      im.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(j.id) + '&sz=w400';
+    }
     st.textContent = j.name ? String(j.name).replace(slotId+'_','') : t('done');
     toast(t('done'));
     await loadStatus();
