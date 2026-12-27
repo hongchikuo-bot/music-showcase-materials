@@ -1,7 +1,8 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "demo: ''=未送 sent=已送待確認 ok=已確認 ; final: ''=未開始 wip=製作中 done=完成",
   "videos": {
-    "L6": { "demo": "sent", "final": "", "note": "25 秒 demo 已做,等何語昊確認" }
+    "L6": { "demo": "sent", "final": "", "note": "25 秒 demo 已做,等何語昊確認" },
+    "U3": { "demo": "ok", "final": "done", "note": "3 分鐘完成版 2026-12-27" }
   }
 }
