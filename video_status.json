@@ -1,7 +1,8 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "demo: ''=未送 sent=已送待確認 ok=已確認 ; final: ''=未開始 wip=製作中 done=完成",
   "videos": {
+    "U1": { "demo": "sent", "final": "", "note": "Sk8er boi 樂團版 demo v3（77 秒）已送,等確認" },
     "L6": { "demo": "sent", "final": "", "note": "25 秒 demo 已做,等何語昊確認" },
     "U3": { "demo": "ok", "final": "done", "note": "3 分鐘完成版 2026-12-27" }
   }
