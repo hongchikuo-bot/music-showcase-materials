@@ -2,9 +2,30 @@
   "updated": "2026-12-28",
   "note": "demo: ''=未送 sent=已送待確認 ok=已確認 ; final: ''=未開始 wip=製作中 done=完成",
   "videos": {
-    "U1": { "demo": "ok", "final": "done", "note": "3:20 完成版 2026-12-28（對齊 11/20 影片 3:19）" },
-    "L6": { "demo": "sent", "final": "", "note": "25 秒 demo 已做,等何語昊確認" },
-    "U3": { "demo": "ok", "final": "done", "note": "3 分鐘完成版 2026-12-27" },
-    "U4": { "demo": "ok", "final": "done", "note": "2 分鐘完成版 2026-12-28" }
+    "U1": {
+      "demo": "ok",
+      "final": "done",
+      "note": "3:20 完成版 2026-12-28（對齊 11/20 影片 3:19）"
+    },
+    "L6": {
+      "demo": "sent",
+      "final": "",
+      "note": "25 秒 demo 已做,等何語昊確認"
+    },
+    "U3": {
+      "demo": "ok",
+      "final": "done",
+      "note": "3 分鐘完成版 2026-12-27"
+    },
+    "U4": {
+      "demo": "ok",
+      "final": "done",
+      "note": "2 分鐘完成版 2026-12-28"
+    },
+    "U8": {
+      "demo": "sent",
+      "final": "",
+      "note": "55 秒 demo（2023 影片截圖暫代），等確認；網站尚未上傳照片"
+    }
   }
 }
