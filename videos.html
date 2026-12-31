@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Music Showcase 2027 · 演出影片</title>
+<style>
+  :root{--cream:#FBF7F0;--paper:#FFFFFF;--ink:#1E2A32;--muted:#6B7B85;--teal:#0F6E66;--teal-soft:#E3F1EF;--gold:#C4A052;--line:#E6DED2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"PingFang TC","Hiragino Sans GB","Noto Sans TC",-apple-system,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+  header{background:linear-gradient(160deg,#0F6E66,#123F46);color:#fff;padding:30px 0 24px}
+  .brand{font-size:12px;letter-spacing:.22em;opacity:.8}
+  h1{margin:4px 0 2px;font-size:24px}
+  .sub{opacity:.85;font-size:13.5px}
+  .nav{margin-top:12px;font-size:13px}
+  .nav a{color:#EAF3F1;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5);margin-right:14px}
+  table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;margin-top:22px}
+  th{background:#3B2F2A;color:#fff;font-weight:600;text-align:left;padding:9px 10px;font-size:12.5px;white-space:nowrap}
+  td{padding:8px 10px;border-top:1px solid #F0EAE0;vertical-align:middle}
+  tr:hover td{background:#FCFAF6}
+  .num{color:#B9A98E;font-weight:700;width:34px}
+  .piece{font-size:12.5px;color:var(--muted)}
+  .half td{background:#F4EFE7;font-weight:700;color:#5A4A3A;font-size:13px}
+  .c{text-align:center;white-space:nowrap}
+  button.play{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  button.play:hover{background:#0B4F49}
+  .dur{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  dialog{border:0;border-radius:16px;padding:0;background:#0B1518;color:#fff;max-width:min(96vw,1000px);width:100%}
+  dialog::backdrop{background:rgba(6,20,20,.72)}
+  .dhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;gap:10px}
+  .dhead b{font-weight:600}
+  .dhead span{color:#9DB3B6;font-size:12px}
+  .x{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+  video{display:block;width:100%;max-height:70vh;background:#000}
+  .dfoot{padding:10px 14px;font-size:12.5px}
+  .dfoot a{color:#8FD2C9}
+  @media(max-width:760px){table{font-size:12px}th,td{padding:6px 6px}button.play{padding:7px 10px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">MUSIC SHOWCASE 2027 · THE TENTH</div>
+  <h1>演出影片</h1>
+  <div class="sub">依曲序,點「Demo」或「完成版」即可播放</div>
+  <div class="nav"><a href="./">素材上傳</a><a href="check.html">確認表</a><a href="progress.html">進度看板</a></div>
+</div></header>
+<div class="wrap">
+  <table>
+    <thead><tr><th class="c">曲序</th><th>表演者</th><th>曲目</th><th class="c">Demo</th><th class="c">完成版</th></tr></thead>
+    <tbody>
+<tr class="half"><td colspan="5">上半場</td></tr>
+<tr><td class="num c">01</td><td><b>Rosie Kuo（主唱）</b><div class="piece">樂團</div></td><td>Sk8er boi<div class="piece">Avril Lavigne</div></td><td class="c"><button class="play" data-src="videos/U1_demo.mp4" data-t="Rosie Kuo（主唱） · Demo" data-d="1:17">▶ Demo</button><div class="dur">1:17</div></td><td class="c"><button class="play" data-src="videos/U1_final.mp4" data-t="Rosie Kuo（主唱） · 完成版" data-d="3:00">▶ 完成版</button><div class="dur">3:00</div></td></tr>
+<tr><td class="num c">02</td><td><b>Broken Limbs</b><div class="piece">樂團</div></td><td>Freakin' Out &amp; Read My Mind<div class="piece">Dexter and the Moonrocks / The Killers</div></td><td class="c"><button class="play" data-src="videos/U2_demo.mp4" data-t="Broken Limbs · Demo" data-d="1:17">▶ Demo</button><div class="dur">1:17</div></td><td class="c"><button class="play" data-src="videos/U2_final.mp4" data-t="Broken Limbs · 完成版" data-d="7:00">▶ 完成版</button><div class="dur">7:00</div></td></tr>
+<tr><td class="num c">03</td><td><b>Rosie Kuo</b><div class="piece">鋼琴</div></td><td>The Bounce / Last Song<div class="piece">Zoe Rahman / Alexis Ffrench</div></td><td class="c"><button class="play" data-src="videos/U3_demo.mp4" data-t="Rosie Kuo · Demo" data-d="0:44">▶ Demo</button><div class="dur">0:44</div></td><td class="c"><button class="play" data-src="videos/U3_final.mp4" data-t="Rosie Kuo · 完成版" data-d="3:00">▶ 完成版</button><div class="dur">3:00</div></td></tr>
+<tr><td class="num c">04</td><td><b>Ellison Tsai</b><div class="piece">大提琴</div></td><td>Cello Suite No.1 in G Major, BWV 1007: I. Prelude<div class="piece">J.S. Bach</div></td><td class="c"><button class="play" data-src="videos/U4_demo.mp4" data-t="Ellison Tsai · Demo" data-d="1:00">▶ Demo</button><div class="dur">1:00</div></td><td class="c"><button class="play" data-src="videos/U4_final.mp4" data-t="Ellison Tsai · 完成版" data-d="2:00">▶ 完成版</button><div class="dur">2:00</div></td></tr>
+<tr><td class="num c">05</td><td><b>Aaron Hsueh</b><div class="piece">鋼琴</div></td><td>Nocturne in E-flat major, Op.9 No.2<div class="piece">Chopin</div></td><td class="c"><button class="play" data-src="videos/U5_demo.mp4" data-t="Aaron Hsueh · Demo" data-d="1:09">▶ Demo</button><div class="dur">1:09</div></td><td class="c"><button class="play" data-src="videos/U5_final.mp4" data-t="Aaron Hsueh · 完成版" data-d="4:00">▶ 完成版</button><div class="dur">4:00</div></td></tr>
+<tr><td class="num c">06</td><td><b>Serena Huang</b><div class="piece">人聲</div></td><td>Somewhere (from West Side Story)<div class="piece">Bernstein / Sondheim</div></td><td class="c"><button class="play" data-src="videos/U6_demo.mp4" data-t="Serena Huang · Demo" data-d="1:02">▶ Demo</button><div class="dur">1:02</div></td><td class="c"><button class="play" data-src="videos/U6_final.mp4" data-t="Serena Huang · 完成版" data-d="2:00">▶ 完成版</button><div class="dur">2:00</div></td></tr>
+<tr><td class="num c">07</td><td><b>Andrea Wu</b><div class="piece">小提琴</div></td><td>Polish Dance<div class="piece">Edmund Severn</div></td><td class="c"><button class="play" data-src="videos/U7_demo.mp4" data-t="Andrea Wu · Demo" data-d="0:51">▶ Demo</button><div class="dur">0:51</div></td><td class="c"><button class="play" data-src="videos/U7_final.mp4" data-t="Andrea Wu · 完成版" data-d="6:00">▶ 完成版</button><div class="dur">6:00</div></td></tr>
+<tr><td class="num c">08</td><td><b>Natalie Hsueh</b><div class="piece">鋼琴</div></td><td>Clair de Lune<div class="piece">Debussy</div></td><td class="c"><button class="play" data-src="videos/U8_demo.mp4" data-t="Natalie Hsueh · Demo" data-d="1:31">▶ Demo</button><div class="dur">1:31</div></td><td class="c"><button class="play" data-src="videos/U8_final.mp4" data-t="Natalie Hsueh · 完成版" data-d="5:00">▶ 完成版</button><div class="dur">5:00</div></td></tr>
+<tr><td class="num c">09</td><td><b>Eleanor Tsai</b><div class="piece">大提琴</div></td><td>Salut d'Amour, Op.12<div class="piece">Elgar</div></td><td class="c"><button class="play" data-src="videos/U9_demo.mp4" data-t="Eleanor Tsai · Demo" data-d="1:18">▶ Demo</button><div class="dur">1:18</div></td><td class="c"><button class="play" data-src="videos/U9_final.mp4" data-t="Eleanor Tsai · 完成版" data-d="2:00">▶ 完成版</button><div class="dur">2:00</div></td></tr>
+<tr><td class="num c">10</td><td><b>Dax Chen</b><div class="piece">單簧管</div></td><td>Clarinet Concerto<div class="piece">Mozart</div></td><td class="c"><button class="play" data-src="videos/U10_demo.mp4" data-t="Dax Chen · Demo" data-d="1:18">▶ Demo</button><div class="dur">1:18</div></td><td class="c"><button class="play" data-src="videos/U10_final.mp4" data-t="Dax Chen · 完成版" data-d="4:00">▶ 完成版</button><div class="dur">4:00</div></td></tr>
+<tr><td class="num c">11</td><td><b>Devon</b><div class="piece">小提琴</div></td><td>Estrellita<div class="piece">Manuel María Ponce</div></td><td class="c"><button class="play" data-src="videos/U11_demo.mp4" data-t="Devon · Demo" data-d="1:02">▶ Demo</button><div class="dur">1:02</div></td><td class="c"><button class="play" data-src="videos/U11_final.mp4" data-t="Devon · 完成版" data-d="4:00">▶ 完成版</button><div class="dur">4:00</div></td></tr>
+<tr class="half"><td colspan="5">下半場</td></tr>
+<tr><td class="num c">01</td><td><b>Trinity Tsai</b><div class="piece">鋼琴</div></td><td>Images I — Reflets dans l'eau<div class="piece">Debussy</div></td><td class="c"><button class="play" data-src="videos/L1_demo.mp4" data-t="Trinity Tsai · Demo" data-d="1:14">▶ Demo</button><div class="dur">1:14</div></td><td class="c"><button class="play" data-src="videos/L1_final.mp4" data-t="Trinity Tsai · 完成版" data-d="5:00">▶ 完成版</button><div class="dur">5:00</div></td></tr>
+<tr><td class="num c">02</td><td><b>Andrea Wu</b><div class="piece">鋼琴</div></td><td>Merry-Go-Round of Life (Howl's Moving Castle)<div class="piece">Joe Hisaishi</div></td><td class="c"><button class="play" data-src="videos/L2_demo.mp4" data-t="Andrea Wu · Demo" data-d="0:51">▶ Demo</button><div class="dur">0:51</div></td><td class="c"><button class="play" data-src="videos/L2_final.mp4" data-t="Andrea Wu · 完成版" data-d="3:00">▶ 完成版</button><div class="dur">3:00</div></td></tr>
+<tr><td class="num c">03</td><td><b>Tiger Kuo</b><div class="piece">大提琴</div></td><td>Scherzo, 2nd movt from Sonata in A, Op.69<div class="piece">Beethoven</div></td><td class="c"><button class="play" data-src="videos/L3_demo.mp4" data-t="Tiger Kuo · Demo" data-d="1:18">▶ Demo</button><div class="dur">1:18</div></td><td class="c"><button class="play" data-src="videos/L3_final.mp4" data-t="Tiger Kuo · 完成版" data-d="5:00">▶ 完成版</button><div class="dur">5:00</div></td></tr>
+<tr><td class="num c">04</td><td><b>Audrey Wu</b><div class="piece">中提琴</div></td><td>Viola Sonata No.1 in F minor, Op.120, I. Allegro Appassionato<div class="piece">Brahms</div></td><td class="c"><button class="play" data-src="videos/L4_demo.mp4" data-t="Audrey Wu · Demo" data-d="1:10">▶ Demo</button><div class="dur">1:10</div></td><td class="c"><button class="play" data-src="videos/L4_final.mp4" data-t="Audrey Wu · 完成版" data-d="7:00">▶ 完成版</button><div class="dur">7:00</div></td></tr>
+<tr><td class="num c">05</td><td><b>Dexter Kuo</b><div class="piece">鋼琴</div></td><td>Etude in A minor, Op.25 No.11 (Winter Wind)<div class="piece">Chopin</div></td><td class="c"><button class="play" data-src="videos/L5_demo.mp4" data-t="Dexter Kuo · Demo" data-d="1:06">▶ Demo</button><div class="dur">1:06</div></td><td class="c"><button class="play" data-src="videos/L5_final.mp4" data-t="Dexter Kuo · 完成版" data-d="4:00">▶ 完成版</button><div class="dur">4:00</div></td></tr>
+<tr><td class="num c">06</td><td><b>Dimitri Ho</b><div class="piece">次中音薩克斯風</div></td><td>Histoire du Tango: II. Café 1930<div class="piece">Piazzolla</div></td><td class="c"><button class="play" data-src="videos/L6_demo.mp4" data-t="Dimitri Ho · Demo" data-d="0:25">▶ Demo</button><div class="dur">0:25</div></td><td class="c"><button class="play" data-src="videos/L6_final.mp4" data-t="Dimitri Ho · 完成版" data-d="6:00">▶ 完成版</button><div class="dur">6:00</div></td></tr>
+<tr><td class="num c">07</td><td><b>Dax Chen</b><div class="piece">鋼琴</div></td><td>The Man I Love<div class="piece">Gershwin</div></td><td class="c"><button class="play" data-src="videos/L7_demo.mp4" data-t="Dax Chen · Demo" data-d="1:18">▶ Demo</button><div class="dur">1:18</div></td><td class="c"><button class="play" data-src="videos/L7_final.mp4" data-t="Dax Chen · 完成版" data-d="3:00">▶ 完成版</button><div class="dur">3:00</div></td></tr>
+<tr><td class="num c">08</td><td><b>Serena Huang</b><div class="piece">人聲</div></td><td>Someone Like You (from Jekyll &amp; Hyde)<div class="piece">Frank Wildhorn / Leslie Bricusse</div></td><td class="c"><button class="play" data-src="videos/L8_demo.mp4" data-t="Serena Huang · Demo" data-d="1:02">▶ Demo</button><div class="dur">1:02</div></td><td class="c"><button class="play" data-src="videos/L8_final.mp4" data-t="Serena Huang · 完成版" data-d="4:00">▶ 完成版</button><div class="dur">4:00</div></td></tr>
+<tr><td class="num c">09</td><td><b>Audrey Wu · Andrea Wu</b><div class="piece">小提琴 · 中提琴 · 鋼琴</div></td><td>The Legend of Ashitaka (from Princess Mononoke)<div class="piece">Joe Hisaishi</div></td><td class="c"><button class="play" data-src="videos/L9_demo.mp4" data-t="Audrey Wu · Andrea Wu · Demo" data-d="0:51">▶ Demo</button><div class="dur">0:51</div></td><td class="c"><button class="play" data-src="videos/L9_final.mp4" data-t="Audrey Wu · Andrea Wu · 完成版" data-d="5:00">▶ 完成版</button><div class="dur">5:00</div></td></tr>
+<tr><td class="num c">10</td><td><b>Erin Huang</b><div class="piece">大提琴</div></td><td>Pezzo Capriccioso, Op.62<div class="piece">Tchaikovsky</div></td><td class="c"><button class="play" data-src="videos/L10_demo.mp4" data-t="Erin Huang · Demo" data-d="0:51">▶ Demo</button><div class="dur">0:51</div></td><td class="c"><button class="play" data-src="videos/L10_final.mp4" data-t="Erin Huang · 完成版" data-d="7:00">▶ 完成版</button><div class="dur">7:00</div></td></tr>
+    </tbody>
+  </table>
+  <p class="note">共 21 首。Demo 為確認版長度（約 1 分鐘）；完成版依節目表曲目長度製作,最後 6 秒淡出。影片為無聲投影字卡。</p>
+</div>
+<dialog id="dlg">
+  <div class="dhead"><b id="dtitle"></b><span id="ddur"></span><button class="x" id="dclose">關閉 ✕</button></div>
+  <video id="vid" controls playsinline preload="metadata"></video>
+  <div class="dfoot"><a id="dlink" target="_blank" rel="noopener">在新分頁開啟影片</a></div>
+</dialog>
+<script>
+const dlg = document.getElementById('dlg'), vid = document.getElementById('vid');
+const dtitle = document.getElementById('dtitle'), ddur = document.getElementById('ddur'), dlink = document.getElementById('dlink');
+document.querySelectorAll('button.play').forEach(b => b.addEventListener('click', () => {
+  vid.src = b.dataset.src;
+  dtitle.textContent = b.dataset.t;
+  ddur.textContent = b.dataset.d + ' · 無聲';
+  dlink.href = b.dataset.src;
+  dlg.showModal();
+  vid.play().catch(() => {});
+}));
+function closeDlg(){ vid.pause(); vid.removeAttribute('src'); vid.load(); dlg.close(); }
+document.getElementById('dclose').addEventListener('click', closeDlg);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+dlg.addEventListener('close', () => { vid.pause(); });
+</script>
+</body>
+</html>
