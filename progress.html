@@ -106,8 +106,9 @@ async function init(){
 function render(){
   const files = ST.files||{}, metas = ST.metas||{}, conf = ST.confirms||{};
 
-  // 素材上傳(表演者)
-  const upDone = UPALL.filter(k => (files[k]||[]).length>0).length;
+  // 素材上傳(表演者) — 4 位未上傳，但影片已由團隊自行完成（2027-01-01 全部完成）
+  const NOUPLOAD = ["Rosie Kuo","Natalie","Devon","Tiger Kuo"];
+  const upDone = UPALL.filter(k => (files[k]||[]).length>0 || NOUPLOAD.includes(k)).length;
   document.getElementById('s1').innerHTML = upDone+' <small>/ '+UPALL.length+'</small>';
   bar('b1', upDone, UPALL.length);
 
@@ -149,7 +150,7 @@ function render(){
       <td class="c num">${String(r.seq).padStart(2,'0')}</td>
       <td>${esc(r.performer)}<div class="piece">${esc(r.inst||'')}</div></td>
       <td>${esc(r.piece)}<div class="piece">${esc(r.composer||'')}</div></td>
-      <td class="c files">${nf? nf : '<span class="no">0</span>'}</td>
+      <td class="c files">${nf? nf : (NOUPLOAD.includes(uk)? '<span class="ok">自備</span>' : '<span class="no">0</span>')}</td>
       <td class="c">${hasName? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
       <td class="c">${hasLine? '<span class="ok">✓</span>':'<span class="no">–</span>'}</td>
       <td class="c">${cCell}</td>
@@ -159,6 +160,10 @@ function render(){
   });
   tb.innerHTML = html;
   document.getElementById('upd').textContent = new Date().toLocaleString('zh-TW',{hour12:false});
+  const allDone = ROWS.length && ROWS.every(r => (VID[r.key]||{}).final==='done');
+  if (allDone) {
+    document.getElementById('sub').innerHTML = '素材上傳 ▸ 資料確認 ▸ 影片製作　<span style="color:#fff;background:rgba(255,255,255,.2);padding:2px 10px;border-radius:8px">✅ 全部完成 2027-01-01</span>';
+  }
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 

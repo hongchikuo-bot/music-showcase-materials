@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "demo: ''=未送 sent=已送待確認 ok=已確認 ; final: ''=未開始 wip=製作中 done=完成",
   "videos": {
     "U1": {
@@ -107,5 +107,13 @@
       "final": "done",
       "note": "4:00 完成版 2026-12-31（封面 2025 演出近景；Ponce；故事 3；短片 14s；點滴 2）"
     }
-  }
+  },
+  "completed": "2027-01-01",
+  "completed_note": "全部 21 首影片完成（Demo 21/21 已確認、完成版 21/21 完成）。4 位表演者未上傳素材：Rosie Kuo、Natalie、Devon、Tiger Kuo — 由團隊以既有素材自行完成。",
+  "no_upload": [
+    "Rosie Kuo",
+    "Natalie",
+    "Devon",
+    "Tiger Kuo"
+  ]
 }
